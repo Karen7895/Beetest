@@ -8,19 +8,23 @@
   </head>
   <body>
     <nav class="navbar">
-      <div class="logo">BeeLingo</div>
-      <div class="lang-selector">
-        <button id="langToggle" class="lang-toggle" type="button">
-          <span class="label"><%= t.siteLanguageLabel.toUpperCase() %>:</span>
-          <span class="value"><%= t.languages[lang] %></span>
-        </button>
-        <div id="langDropdown" class="lang-dropdown">
-          <% supportedLangs.forEach(function (language) { %>
-            <a class="lang-option" href="/lang/<%= language.code %>">
-              <span class="flag"><%= language.flag %></span>
-              <span class="name"><%= t.languages[language.code] %></span>
-            </a>
-          <% }) %>
+      <div class="navbar-container">
+        <div class="bl-logo">
+          <img src="/img/beelingo-logo.png" alt="BeeLingo logo" class="bl-logo-img" />
+        </div>
+        <div class="lang-selector">
+          <button id="langToggle" class="lang-toggle" type="button">
+            <span class="label"><%= t.siteLanguageLabel.toUpperCase() %>:</span>
+            <span class="value"><%= t.languages[lang] %></span>
+          </button>
+          <div id="langDropdown" class="lang-dropdown">
+            <% supportedLangs.forEach(function (language) { %>
+              <a class="lang-option" href="/lang/<%= language.code %>">
+                <span class="flag"><%= language.flag %></span>
+                <span class="name"><%= t.languages[language.code] %></span>
+              </a>
+            <% }) %>
+          </div>
         </div>
       </div>
     </nav>

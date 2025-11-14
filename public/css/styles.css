@@ -22,69 +22,88 @@ a {
 }
 
 .navbar {
-  background: #fff;
-  padding: 1.5rem 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
   position: relative;
   z-index: 10;
 }
 
-.logo {
-  font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
+.navbar-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.bl-logo {
+  display: flex;
+  align-items: center;
+}
+
+.bl-logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
 }
 
 .lang-selector {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .lang-toggle {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.15rem;
+  align-items: flex-start;
+  gap: 2px;
   border: none;
-  background: #f3f6fc;
-  padding: 0.85rem 1.4rem;
+  background: linear-gradient(135deg, #eef4ff, #f7faff);
+  padding: 10px 20px;
   border-radius: 999px;
   cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 24px rgba(79, 120, 255, 0.18);
 }
 
-.lang-toggle .label {
-  font-size: 0.65rem;
-  color: #a0acbd;
-  font-weight: 600;
-}
-
-.lang-toggle .value {
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: #111827;
+.lang-toggle:focus {
+  outline: none;
+  box-shadow: 0 12px 28px rgba(79, 120, 255, 0.25);
 }
 
 .lang-toggle:hover {
-  background: #e9f0ff;
-  box-shadow: 0 15px 25px rgba(87, 120, 205, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(79, 120, 255, 0.22);
+}
+
+.lang-toggle .label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #9aa5b5;
+}
+
+.lang-toggle .value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
 }
 
 .lang-dropdown {
   position: absolute;
-  top: calc(100% + 0.75rem);
+  top: calc(100% + 14px);
   right: 0;
-  width: 220px;
+  width: 230px;
   display: none;
   flex-direction: column;
-  background: #fff;
-  border-radius: 1rem;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
-  padding: 0.4rem;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18);
 }
 
 .lang-dropdown.open {
@@ -94,27 +113,28 @@ a {
 .lang-option {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.8rem;
-  transition: background 0.2s ease, opacity 0.2s ease;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
   font-weight: 600;
+  color: #1f2937;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .lang-option:hover {
-  background: rgba(99, 102, 241, 0.08);
-  opacity: 0.85;
+  background-color: rgba(79, 120, 255, 0.08);
+  transform: translateX(2px);
 }
 
 .flag {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #f3f4f6;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  background: #f1f5f9;
 }
 
 .hero {
@@ -124,8 +144,8 @@ a {
   align-items: center;
   text-align: center;
   justify-content: center;
-  padding: 4rem 1.5rem;
-  gap: 1rem;
+  padding: 5rem 1.5rem 4rem;
+  gap: 1.2rem;
 }
 
 .hero h1 {
@@ -140,15 +160,33 @@ a {
   margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.2rem 1.5rem;
+@media (max-width: 900px) {
+  .navbar-container {
+    padding: 14px 20px;
   }
 
   .lang-toggle {
-    align-items: flex-start;
+    padding: 9px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .lang-selector {
+    justify-content: flex-end;
+  }
+
+  .lang-toggle {
+    align-items: center;
+    width: 100%;
+  }
+
+  .lang-toggle .label {
+    align-self: center;
   }
 }
