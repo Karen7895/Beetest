@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
+<<<<<<< ours
     <nav class="navbar">
       <div class="navbar-container">
         <div class="bl-logo">
@@ -24,39 +25,28 @@
                 <span class="name"><%= t.languages[language.code] %></span>
               </a>
             <% }) %>
+=======
+    <%- include('partials/navbar') %>
+
+    <main class="landing">
+      <div class="landing-container">
+        <div class="landing-media">
+          <img
+            src="/img/landing-placeholder.png"
+            alt="<%= t.landing.mediaAlt %>"
+            class="landing-image"
+          />
+        </div>
+        <div class="landing-content">
+          <h1><%= t.landing.title %></h1>
+          <p><%= t.landing.description %></p>
+          <div class="cta-buttons">
+            <a href="/signup" class="cta-button primary"><%= t.landing.signUp %></a>
+            <a href="/login" class="cta-button secondary"><%= t.landing.logIn %></a>
+>>>>>>> theirs
           </div>
         </div>
       </div>
-    </nav>
-
-    <main class="hero">
-      <h1><%= t.siteName %></h1>
-      <p>Learn languages with playful bite-sized lessons and a global community cheering for you.</p>
     </main>
-
-    <script>
-      (function () {
-        const toggle = document.getElementById("langToggle");
-        const dropdown = document.getElementById("langDropdown");
-
-        function closeOnOutside(event) {
-          if (!dropdown.contains(event.target) && !toggle.contains(event.target)) {
-            dropdown.classList.remove("open");
-            document.removeEventListener("click", closeOnOutside);
-          }
-        }
-
-        toggle.addEventListener("click", function (event) {
-          event.stopPropagation();
-          dropdown.classList.toggle("open");
-
-          if (dropdown.classList.contains("open")) {
-            document.addEventListener("click", closeOnOutside);
-          } else {
-            document.removeEventListener("click", closeOnOutside);
-          }
-        });
-      })();
-    </script>
   </body>
 </html>

@@ -1,0 +1,50 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="bl-logo">
+      <img src="/img/beelingo-logo.png" alt="BeeLingo logo" class="bl-logo-img" />
+    </div>
+    <div class="lang-selector">
+      <button id="langToggle" class="lang-toggle" type="button">
+        <span class="label"><%= t.siteLanguageLabel.toUpperCase() %>:</span>
+        <span class="value"><%= t.languages[lang] %></span>
+      </button>
+      <div id="langDropdown" class="lang-dropdown">
+        <% supportedLangs.forEach(function (language) { %>
+          <a class="lang-option" href="/lang/<%= language.code %>">
+            <span class="flag"><%= language.flag %></span>
+            <span class="name"><%= t.languages[language.code] %></span>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  (function () {
+    const toggle = document.getElementById("langToggle");
+    const dropdown = document.getElementById("langDropdown");
+
+    if (!toggle || !dropdown) {
+      return;
+    }
+
+    function closeOnOutside(event) {
+      if (!dropdown.contains(event.target) && !toggle.contains(event.target)) {
+        dropdown.classList.remove("open");
+        document.removeEventListener("click", closeOnOutside);
+      }
+    }
+
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      dropdown.classList.toggle("open");
+
+      if (dropdown.classList.contains("open")) {
+        document.addEventListener("click", closeOnOutside);
+      } else {
+        document.removeEventListener("click", closeOnOutside);
+      }
+    });
+  })();
+</script>

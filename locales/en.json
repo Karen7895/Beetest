@@ -4,5 +4,44 @@
   "languages": {
     "en": "English",
     "ru": "Русский"
+  },
+  "landing": {
+    "title": "Learn a new language with a smile",
+    "description": "Bite-sized lessons, playful practice, and a supportive hive that keeps you buzzing toward fluency.",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "mediaAlt": "Animated characters celebrating language learning"
+  },
+  "auth": {
+    "shared": {
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "or": "Or",
+      "googleButton": "Continue with Google"
+    },
+    "signup": {
+      "title": "Start your BeeLingo journey",
+      "description": "Create a free account to unlock personalized lessons, daily streaks, and a buzzing community.",
+      "submit": "Sign up",
+      "switchPrompt": "Already have an account?",
+      "switchLink": "Log in",
+      "errors": {
+        "emailRequired": "Please enter your email address.",
+        "passwordRequired": "Please choose a password.",
+        "passwordLength": "Your password must be at least 8 characters.",
+        "emailTaken": "That email is already registered."
+      }
+    },
+    "login": {
+      "title": "Welcome back",
+      "description": "Log in to continue learning with BeeLingo.",
+      "submit": "Log in",
+      "switchPrompt": "New to BeeLingo?",
+      "switchLink": "Sign up",
+      "errors": {
+        "invalidCredentials": "Incorrect email or password.",
+        "generic": "We couldn’t log you in. Please try again."
+      }
+    }
   }
 }

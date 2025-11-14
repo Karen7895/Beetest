@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= t.auth.login.title %> · <%= t.siteName %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+
+    <main class="auth-wrapper">
+      <section class="auth-card">
+        <h1><%= t.auth.login.title %></h1>
+        <p class="auth-description"><%= t.auth.login.description %></p>
+
+        <% if (errors.length) { %>
+          <div class="auth-errors">
+            <ul>
+              <% errors.forEach(function (error) { %>
+                <li><%= error %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form class="auth-form" method="post" action="/login">
+          <div class="input-group">
+            <label class="form-label" for="email"><%= t.auth.shared.emailLabel %></label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              value="<%= formData.email %>"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label class="form-label" for="password"><%= t.auth.shared.passwordLabel %></label>
+            <input
+              class="form-input"
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button type="submit" class="auth-submit"><%= t.auth.login.submit %></button>
+        </form>
+
+        <div class="auth-divider">
+          <span><%= t.auth.shared.or %></span>
+        </div>
+
+        <a class="oauth-button" href="/auth/google">
+          <span class="oauth-icon">G</span>
+          <span><%= t.auth.shared.googleButton %></span>
+        </a>
+
+        <p class="auth-redirect">
+          <span><%= t.auth.login.switchPrompt %></span>
+          <a href="/signup"><%= t.auth.login.switchLink %></a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
