@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= t.siteName %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">BeeLingo</div>
+      <div class="lang-selector">
+        <button id="langToggle" class="lang-toggle" type="button">
+          <span class="label"><%= t.siteLanguageLabel.toUpperCase() %>:</span>
+          <span class="value"><%= t.languages[lang] %></span>
+        </button>
+        <div id="langDropdown" class="lang-dropdown">
+          <% supportedLangs.forEach(function (language) { %>
+            <a class="lang-option" href="/lang/<%= language.code %>">
+              <span class="flag"><%= language.flag %></span>
+              <span class="name"><%= t.languages[language.code] %></span>
+            </a>
+          <% }) %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="hero">
+      <h1><%= t.siteName %></h1>
+      <p>Learn languages with playful bite-sized lessons and a global community cheering for you.</p>
+    </main>
+
+    <script>
+      (function () {
+        const toggle = document.getElementById("langToggle");
+        const dropdown = document.getElementById("langDropdown");
+
+        function closeOnOutside(event) {
+          if (!dropdown.contains(event.target) && !toggle.contains(event.target)) {
+            dropdown.classList.remove("open");
+            document.removeEventListener("click", closeOnOutside);
+          }
+        }
+
+        toggle.addEventListener("click", function (event) {
+          event.stopPropagation();
+          dropdown.classList.toggle("open");
+
+          if (dropdown.classList.contains("open")) {
+            document.addEventListener("click", closeOnOutside);
+          } else {
+            document.removeEventListener("click", closeOnOutside);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

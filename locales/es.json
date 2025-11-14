@@ -1,0 +1,15 @@
+{
+  "siteName": "BeeLingo",
+  "siteLanguageLabel": "Idioma del sitio",
+  "languages": {
+    "hy": "Armenio",
+    "ru": "Ruso",
+    "en": "Inglés",
+    "es": "Español",
+    "pt": "Portugués",
+    "fr": "Francés",
+    "it": "Italiano",
+    "zh": "Chino",
+    "ar": "Árabe"
+  }
+}

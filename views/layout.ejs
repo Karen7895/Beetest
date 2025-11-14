@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <title><%= t.siteName %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="bl-header">
+  <!-- ТУТ СВОЙ ЛОГО -->
+  <div class="bl-logo">
+    <!-- Заменишь на свой <img src="/img/logo.svg"> и т.п. -->
+    <span class="bl-logo-mark">🐝</span>
+    <span class="bl-logo-text"><%= t.siteName %></span>
+  </div>
+
+  <div class="bl-lang-switcher">
+    <button class="bl-lang-toggle" type="button" id="langToggle">
+      <span class="bl-lang-prefix">
+        <%= t.siteLanguageLabel.toUpperCase() %>:
+      </span>
+      <span class="bl-lang-current">
+        <%= t.languages[lang] %>
+      </span>
+      <span class="bl-lang-arrow">▾</span>
+    </button>
+
+    <div class="bl-lang-dropdown" id="langDropdown">
+      <% supportedLangs.forEach(function(item) { %>
+        <a class="bl-lang-item" href="/lang/<%= item.code %>">
+          <span class="bl-lang-flag"><%= item.flag %></span>
+          <span class="bl-lang-name">
+            <%= t.languages[item.code] %>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</header>
+
+<main>
+  <%- body %>
+</main>
+
+<script>
+  const toggle = document.getElementById('langToggle');
+  const dropdown = document.getElementById('langDropdown');
+
+  toggle.addEventListener('click', () => {
+    dropdown.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target) && !toggle.contains(e.target)) {
+      dropdown.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

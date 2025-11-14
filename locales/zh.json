@@ -1,0 +1,15 @@
+{
+  "siteName": "BeeLingo",
+  "siteLanguageLabel": "网站语言",
+  "languages": {
+    "hy": "亚美尼亚语",
+    "ru": "俄语",
+    "en": "英语",
+    "es": "西班牙语",
+    "pt": "葡萄牙语",
+    "fr": "法语",
+    "it": "意大利语",
+    "zh": "中文",
+    "ar": "阿拉伯语"
+  }
+}
